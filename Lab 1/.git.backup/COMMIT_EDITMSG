@@ -1,8 +1,0 @@
-Add Caesar cipher implementation with examples and message exchange simulation
-
-- Created example files for plaintext and ciphertext demonstrating Caesar cipher encryption and decryption.
-- Implemented task_1_1_simple.py for basic Caesar cipher functionality with user interaction for encryption and decryption.
-- Developed task_1_2_simple.py to support two-key Caesar cipher encryption and decryption with permuted alphabet.
-- Introduced task_1_3_simple.py for simulating message exchange between two students, including manual mode for quick operations.
-- Added validation functions for keys and messages, ensuring proper input formats.
-- Enhanced user experience with detailed prompts and error messages throughout the interactive processes.

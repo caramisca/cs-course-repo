@@ -1,0 +1,12 @@
+# Ignore nested git backups and virtualenvs
+/Lab 1/.git.backup/
+*.py[cod]
+__pycache__/
+.venv/
+env/
+venv/
+.vscode/
+
+# OS files
+Thumbs.db
+desktop.ini
