@@ -1,0 +1,684 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{tabularx}
+
+% Hyperref settings - TOC links in BLACK
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=cyan,
+    filecolor=magenta,
+    citecolor=blue
+}
+
+% Python code styling
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize ,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible
+}
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{Lucrare de Laborator Nr. 2 - Criptanaliza Cifrurilor Monoalfabetice}
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+    \thispagestyle{empty}
+
+\begin{center}
+    \includegraphics[width=3cm]{images/UTM_Logo.png}
+    \vspace{0.5cm}
+    
+    \textbf{\large MINISTERUL EDUCAŢIEI, CULTURII ŞI CERCETĂRII}\\
+    \textbf{\large AL REPUBLICII MOLDOVA}\\
+    \vspace{0.2cm}
+    \textbf{\large Universitatea Tehnică a Moldovei}\\
+    \textbf{Facultatea Calculatoare, Informatică și Microelectronică}\\
+    \textbf{Departamentul Inginerie Software și Automatică}\\
+    \vspace{\stretch{1}}
+ 
+    \vspace{1cm}
+    \textbf{\huge Report}\\
+    \vspace{0.5cm}
+    \textit{\Large Lucrare de laborator no.\textbf{2}}\\
+    \vspace{0.5cm}
+    \textbf{\large la Criptografie si Securitate}\\
+    
+    \textbf{Criptanaliza Cifrurilor Monoalfabetice}
+
+    \vspace{\stretch{2}}
+    \begin{flushright}
+        \textbf{A elaborat :} \\
+        \textbf{Blindu Andi}
+    \end{flushright}
+    \begin{flushright}
+        \textbf{Verificat de :} \\
+        \textbf{Zaica Maia, asistent univ.} \\
+    \end{flushright}
+    
+    \vfill
+    \textbf{Chișinău -- 2025}
+\end{center}
+\end{titlepage}
+
+% Table of contents
+\tableofcontents
+\newpage
+
+% Main content
+\onehalfspacing
+
+
+\section{Task}
+A ciphertext was intercepted and it is known that it was produced using a monoalphabetic substitution cipher. Apply a frequency‑analysis attack to recover the original message, assuming the plaintext is written in English. Note that only letters were encrypted; all other characters (digits, punctuation, whitespace) remain unencrypted.
+
+\noindent\textbf{Note:} Use the interactive service at:
+
+\noindent\url{https://crypto.interactive-maths.com/frequency-analysis-breaking-the-code.html}
+
+\noindent as part of your analysis.
+
+\noindent The report should contain a detailed description of the breaking process, presented exactly as in Section 2.3 ``Example of a frequency‑analysis attack.'' Each student must use the variant that corresponds to their position number on the group list.
+
+\section{Solving Method and Tools Used}
+To break a monoalphabetic substitution cipher, we can use knowledge about the frequency of letter appearances in a given language—in this case, English. Since letters like \textbf{E}, \textbf{T}, and \textbf{A} occur much more frequently in English texts, we can compare the letter frequencies in the ciphertext against known English frequencies to make initial assumptions about the substitutions.
+
+For example, if the most frequent letter in the ciphertext is \texttt{P}, we might assume that \texttt{P} corresponds to \texttt{E} in the plaintext, and substitute accordingly. However, due to variations in actual letter distributions from one text to another, this is not always a perfect match. \texttt{P} might also correspond to \texttt{T} or \texttt{A}, so further adjustments are often necessary.
+
+To improve accuracy, the attack involves more than simple frequency matching. We also examine common English digraphs (letter pairs) such as \texttt{TH}, \texttt{HE}, \texttt{AN}, \texttt{IN}, \texttt{ER}, and \texttt{ON}, as well as trigraphs (three-letter combinations) like \texttt{THE}, \texttt{AND}, \texttt{ENT}, and \texttt{ION}. Additionally, common double letters like \texttt{SS}, \texttt{EE}, \texttt{TT}, and short words like \texttt{A} and \texttt{I} are used to narrow down substitution options.
+
+An important aspect of this process is the human element: although automated tools can assist with frequency counts and substitutions, human judgment is often required to interpret patterns and make corrections.
+
+\medskip
+
+\noindent In this laboratory, I used the online tool available at:
+
+\noindent\url{https://crypto.interactive-maths.com/frequency-analysis-breaking-the-code.html}
+
+\noindent This tool provided a visual representation of letter frequencies and allowed iterative substitution to test hypotheses about letter mappings. The analysis was performed semi-manually, based on frequency tables and common English word patterns.
+
+\vspace{0.5cm}
+\section{Variant}
+
+I was assigned \textbf{Variant 2}. The original intercepted ciphertext for this variant is shown below (only letters have been encrypted; punctuation, digits and whitespace remain unchanged):
+
+\begin{lstlisting}
+Wqv tooxwxng nc pvhivhf wn wqv witgpcniztwxngp uinodhvohifuwnjituqf. Widv, xw rtp zniv nc t
+jtzv wqtg tgfwqxgj vspv—xw pndjqwwn ovstf hnzuivqvgpxng cni ngsf wqv pqniwvpw unppxasv
+wxzv, gnw wqvsngjvpw—tgo wqv hifuwtgtsfpxp rtp, sxlvrxpv, edpw t udmmsv. Vjfuw'p rtpwqdp t
+bdtpx hifuwnsnjf xg hngwitpw wn wqv ovtosf pvixndp phxvghv nc wnotf.Fvw jivtw wqxgjp qtkv
+pztss avjxggxgjp, tgo wqvpv qxvinjsfuqp oxoxghsdov, wqndjq xg tg xzuvicvhw ctpqxng, wqv wrn
+vsvzvgwp nc pvhivhf tgowitgpcniztwxng wqtw hnzuixpv wqv vppvgwxts twwixadwvp nc wqv
+phxvghv. Tgopn hifuwnsnjf rtp anig. Xg xwp cxipw 3,000 fvtip, xw oxo gnw jinr pwvtoxsf.
+Hifuwnsnjf tinpvxgovuvgovgwsf xg ztgf usthvp, tgo xg znpw nc wqvz xw oxvo wqv ovtwqp ncxwp
+hxkxsxmtwxngp. Xg nwqvi usthvp, xw pdikxkvo, vzavoovo xg t sxwvitwdiv,tgo cinz wqxp wqv
+gvyw jvgvitwxng hndso hsxza wn qxjqvi svkvsp.Adw uinjivpp rtp psnr tgo evilf. Zniv rtp snpw wqtg
+ivwtxgvo. Zdhq nc wqvqxpwnif nc hifuwnsnjf nc wqxp wxzv xp t utwhqrnil, t hitmf bdxsw
+ncdgivstwvo xwvzp, puindwxgj, csndixpqxgj, rxwqvixgj. Ngsf wnrtio wqvRvpwvig Ivgtxpptghv
+onvp wqv thhivwxgj lgnrsvojv avjxg wn adxso du tznzvgwdz. Wqv pwnif nc hifuwnsnjf odixgj
+wqvpv fvtip xp, xg nwqvi rniop,vythwsf wqv pwnif nc ztglxgo. Hqxgt, wqv ngsf qxjq hxkxsxmtwxng
+nc tgwxbdxwf wn dpv xovnjituqxhrixwxgj, pvvzp gvkvi wn qtkv ovkvsnuvo zdhq ivts hifuwnjituqf
+—uviqtup cni wqtw ivtpng. Xg ngv htpv lgnrg cni zxsxwtif udiunpvp, wqv11wq-hvgwdif
+hnzuxstwxng, Rd-hqxgj wpdgj-ftn ("Vppvgwxtsp cinz ZxsxwtifHstppxhp"), ivhnzzvgovo t widv xc
+pztss hnov. Wn t sxpw nc 40 ustxgwvywxwvzp, itgjxgj cinz ivbdvpwp cni anrp tgo tiinrp wn wqv
+ivuniw nc tkxhwnif, wqv hniivpungovgwp rndso tppxjg wqv cxipw 40 xovnjitzp nc tunvz. Wqvg,
+rqvg t sxvdwvgtgw rxpqvo, cni vytzusv, wn ivbdvpw znivtiinrp, qv rtp wn Rixwv wqv hniivpungoxgj
+xovnjitz tw t puvhxcxvo usthvng tg nioxgtif oxputwhq tgo pwtzu qxp pvts ng xw.Xg Hqxgt'p jivtw
+gvxjqani wn wqv rvpw, Xgoxt, rqnpv hxkxsxmtwxngsxlvrxpv ovkvsnuvo vtisf tgo wn qxjq vpwtwv,
+pvkvits cnizp nc pvhivwhnzzdgxhtwxngp rviv lgnrg tgo, t Uutivgwsf, uithwxhvo. Wqv Tiwqt-ptpwit,
+t hstppxh rnil ng pwtwvhitcw twwixadwvo wn Ltdwxsft, xg ovphixaxgjwqv vpuxngtjv pvikxhv nc
+Xgoxt tp uithwxhtssf ixoosxgj wqv hndgwif rxwqp Uxvp, ivhnzzvgovo wqtw wqv nccxhvip nc wqv
+xgpwxwdwvp nc £ puxngtjv jxkvwqvxi puxvp wqvxi tppxjgzvgwp af pvhivw rixwxgj.Uviqtup znpw
+xgwvivpwxgj wn hifuwnsnjxpwp, tztwvdi niuincvppxngts, xp wqtw Ktwpftftgt'p ctzndp wvywannl
+nc vinwxhp, wqv Ltztpdwit,sxpwp pvhivw rixwxgj tp ngv nc wqv 64 tiwp, ni fnjtp, wqtw rnzvgpqndso
+lgnr tgo uithwxhv. Wqv cndiwq jivtw hxkxsxmtwxng nc tgwxbdxwf, wqvZvpnun-wtzxtg, itwqvi
+utitssvsvo Vjfuw vtisf xg xwp hifuwnjituqxhvknsdwxng, adw wqvg pdiutppvo xw. Wqdp, xg wqv
+stpw uvixno nc hdgvxcnizrixwxgj, xg hnsnuqngp rixwwvg tw Didl (xg uivpvgw-otf Xitb) dgovi
+wqvPvsvdhxo lxgjp xg wqv stpw cvr phniv fvtip avcniv wqv Hqixpwxtg vit,nhhtpxngts phixavp
+hngkviwvo wqvxi gtzvp xgwn gdzavip. Wqvvghxuqvizvgw—xc pdhq xw av—ztf qtkv avvg ngsf cni
+tzdpvzvgw ni wnpqnr ncc.
+\end{lstlisting}
+
+\vspace{5.75cm}
+
+
+\section{Step-by-step Process}
+
+\subsection*{Step 1}
+Using the frequency analysis tool, I identified \texttt{V} as the most frequent letter. Examining common trigraphs, I noticed that \texttt{WQV} appea frequently, leading me to hypothesize that \texttt{W} corresponds to \texttt{T}. Additionally, I substituted \texttt{T} with \texttt{A} based on frequency matches, while keeping this assumption subject to further verification.
+
+\vspace{0.25cm}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{intercepted_freq.png}
+\label{fig:intercepted_frequency}
+\end{figure}
+\textbf{Iteration 1:} 
+
+\[
+V \to E, \quad W \to T
+\]
+
+\begin{lstlisting}
+tQe TOOataNG NC PeHIeHF tN tQe tITGPCNIZTtaNGP UINODHeOHIFUtNJITUQF. tIDe, at RTP ZNIe NC T
+JTZe tQTG TGFtQaGJ eSPe—at PNDJQttN OeSTF HNZUIeQeGPaNG CNI NGSF tQe PQNItePt UNPPaASe
+taZe, GNt tQeSNGJePt—TGO tQe HIFUtTGTSFPaP RTP, SaLeRaPe, EDPt T UDMMSe. eJFUt'P RTPtQDP T
+BDTPa HIFUtNSNJF aG HNGtITPt tN tQe OeTOSF PeIaNDP PHaeGHe NC tNOTF.Fet JIeTt tQaGJP QTKe
+PZTSS AeJaGGaGJP, TGO tQePe QaeINJSFUQP OaOaGHSDOe, tQNDJQ aG TG aZUeICeHt CTPQaNG, tQe tRN
+eSeZeGtP NC PeHIeHF TGOtITGPCNIZTtaNG tQTt HNZUIaPe tQe ePPeGtaTS TttIaADteP NC tQe
+PHaeGHe. TGOPN HIFUtNSNJF RTP ANIG. aG atP CaIPt 3,000 FeTIP, at OaO GNt JINR PteTOaSF.
+HIFUtNSNJF TINPeaGOeUeGOeGtSF aG ZTGF USTHeP, TGO aG ZNPt NC tQeZ at OaeO tQe OeTtQP NCatP
+HaKaSaMTtaNGP. aG NtQeI USTHeP, at PDIKaKeO, eZAeOOeO aG T SateITtDIe,TGO CINZ tQaP tQe
+GeYt JeGeITtaNG HNDSO HSaZA tN QaJQeI SeKeSP.ADt UINJIePP RTP PSNR TGO EeILF. ZNIe RTP SNPt tQTG
+IetTaGeO. ZDHQ NC tQeQaPtNIF NC HIFUtNSNJF NC tQaP taZe aP T UTtHQRNIL, T HITMF BDaSt
+NCDGIeSTteO ateZP, PUINDtaGJ, CSNDIaPQaGJ, RatQeIaGJ. NGSF tNRTIO tQeRePteIG IeGTaPPTGHe
+ONeP tQe THHIetaGJ LGNRSeOJe AeJaG tN ADaSO DU TZNZeGtDZ. tQe PtNIF NC HIFUtNSNJF ODIaGJ
+tQePe FeTIP aP, aG NtQeI RNIOP,eYTHtSF tQe PtNIF NC ZTGLaGO. HQaGT, tQe NGSF QaJQ HaKaSaMTtaNG
+NC TGtaBDatF tN DPe aOeNJITUQaHRIataGJ, PeeZP GeKeI tN QTKe OeKeSNUeO ZDHQ IeTS HIFUtNJITUQF
+—UeIQTUP CNI tQTt IeTPNG. aG NGe HTPe LGNRG CNI ZaSatTIF UDIUNPeP, tQe11tQ-HeGtDIF
+HNZUaSTtaNG, RD-HQaGJ tPDGJ-FTN ("ePPeGtaTSP CINZ ZaSatTIFHSTPPaHP"), IeHNZZeGOeO T tIDe aC
+PZTSS HNOe. tN T SaPt NC 40 USTaGteYtateZP, ITGJaGJ CINZ IeBDePtP CNI ANRP TGO TIINRP tN tQe
+IeUNIt NC TKaHtNIF, tQe HNIIePUNGOeGtP RNDSO TPPaJG tQe CaIPt 40 aOeNJITZP NC TUNeZ. tQeG,
+RQeG T SaeDteGTGt RaPQeO, CNI eYTZUSe, tN IeBDePt ZNIeTIINRP, Qe RTP tN RIate tQe HNIIePUNGOaGJ
+aOeNJITZ Tt T PUeHaCaeO USTHeNG TG NIOaGTIF OaPUTtHQ TGO PtTZU QaP PeTS NG at.aG HQaGT'P JIeTt
+GeaJQANI tN tQe RePt, aGOaT, RQNPe HaKaSaMTtaNGSaLeRaPe OeKeSNUeO eTISF TGO tN QaJQ ePtTte,
+PeKeITS CNIZP NC PeHIetHNZZDGaHTtaNGP ReIe LGNRG TGO, T UUTIeGtSF, UITHtaHeO. tQe TItQT-PTPtIT,
+T HSTPPaH RNIL NG PtTteHITCt TttIaADteO tN LTDtaSFT, aG OePHIaAaGJtQe ePUaNGTJe PeIKaHe NC
+aGOaT TP UITHtaHTSSF IaOOSaGJ tQe HNDGtIF RatQP UaeP, IeHNZZeGOeO tQTt tQe NCCaHeIP NC tQe
+aGPtatDteP NC £ PUaNGTJe JaKetQeaI PUaeP tQeaI TPPaJGZeGtP AF PeHIet RIataGJ.UeIQTUP ZNPt
+aGteIePtaGJ tN HIFUtNSNJaPtP, TZTteDI NIUINCePPaNGTS, aP tQTt KTtPFTFTGT'P CTZNDP teYtANNL
+NC eINtaHP, tQe LTZTPDtIT,SaPtP PeHIet RIataGJ TP NGe NC tQe 64 TItP, NI FNJTP, tQTt RNZeGPQNDSO
+LGNR TGO UITHtaHe. tQe CNDItQ JIeTt HaKaSaMTtaNG NC TGtaBDatF, tQeZePNUN-tTZaTG, ITtQeI
+UTITSSeSeO eJFUt eTISF aG atP HIFUtNJITUQaHeKNSDtaNG, ADt tQeG PDIUTPPeO at. tQDP, aG tQe
+STPt UeIaNO NC HDGeaCNIZRIataGJ, aG HNSNUQNGP RIatteG Tt DIDL (aG UIePeGt-OTF aITB) DGOeI
+tQePeSeDHaO LaGJP aG tQe STPt CeR PHNIe FeTIP AeCNIe tQe HQIaPtaTG eIT,NHHTPaNGTS PHIaAeP
+HNGKeIteO tQeaI GTZeP aGtN GDZAeIP. tQeeGHaUQeIZeGt—aC PDHQ at Ae—ZTF QTKe AeeG NGSF CNI
+TZDPeZeGt NI tNPQNR NCC.
+\end{lstlisting}
+
+\vspace{5.75cm}
+
+\subsection*{Step 2}
+To test my initial hypothesis, I examined the pattern \texttt{tQe} and proposed that \texttt{Q} corresponds to \texttt{H}.
+
+\textbf{Iteration 2:} 
+\[
+Q \to H
+\]
+\begin{lstlisting}
+the TOOataNG NC PeHIeHF tN the tITGPCNIZTtaNGP UINODHeOHIFUtNJITUhF. tIDe, at RTP ZNIe NC T
+JTZe thTG TGFthaGJ eSPe—at PNDJhttN OeSTF HNZUIeheGPaNG CNI NGSF the PhNItePt UNPPaASe
+taZe, GNt theSNGJePt—TGO the HIFUtTGTSFPaP RTP, SaLeRaPe, EDPt T UDMMSe. eJFUt'P RTPthDP T
+BDTPa HIFUtNSNJF aG HNGtITPt tN the OeTOSF PeIaNDP PHaeGHe NC tNOTF.Fet JIeTt thaGJP hTKe
+PZTSS AeJaGGaGJP, TGO thePe haeINJSFUhP OaOaGHSDOe, thNDJh aG TG aZUeICeHt CTPhaNG, the tRN
+eSeZeGtP NC PeHIeHF TGOtITGPCNIZTtaNG thTt HNZUIaPe the ePPeGtaTS TttIaADteP NC the
+PHaeGHe. TGOPN HIFUtNSNJF RTP ANIG. aG atP CaIPt 3,000 FeTIP, at OaO GNt JINR PteTOaSF.
+HIFUtNSNJF TINPeaGOeUeGOeGtSF aG ZTGF USTHeP, TGO aG ZNPt NC theZ at OaeO the OeTthP NCatP
+HaKaSaMTtaNGP. aG NtheI USTHeP, at PDIKaKeO, eZAeOOeO aG T SateITtDIe,TGO CINZ thaP the
+GeYt JeGeITtaNG HNDSO HSaZA tN haJheI SeKeSP.ADt UINJIePP RTP PSNR TGO EeILF. ZNIe RTP SNPt thTG
+IetTaGeO. ZDHh NC thehaPtNIF NC HIFUtNSNJF NC thaP taZe aP T UTtHhRNIL, T HITMF BDaSt
+NCDGIeSTteO ateZP, PUINDtaGJ, CSNDIaPhaGJ, RatheIaGJ. NGSF tNRTIO theRePteIG IeGTaPPTGHe
+ONeP the THHIetaGJ LGNRSeOJe AeJaG tN ADaSO DU TZNZeGtDZ. the PtNIF NC HIFUtNSNJF ODIaGJ
+thePe FeTIP aP, aG NtheI RNIOP,eYTHtSF the PtNIF NC ZTGLaGO. HhaGT, the NGSF haJh HaKaSaMTtaNG
+NC TGtaBDatF tN DPe aOeNJITUhaHRIataGJ, PeeZP GeKeI tN hTKe OeKeSNUeO ZDHh IeTS HIFUtNJITUhF
+—UeIhTUP CNI thTt IeTPNG. aG NGe HTPe LGNRG CNI ZaSatTIF UDIUNPeP, the11th-HeGtDIF
+HNZUaSTtaNG, RD-HhaGJ tPDGJ-FTN ("ePPeGtaTSP CINZ ZaSatTIFHSTPPaHP"), IeHNZZeGOeO T tIDe aC
+PZTSS HNOe. tN T SaPt NC 40 USTaGteYtateZP, ITGJaGJ CINZ IeBDePtP CNI ANRP TGO TIINRP tN the
+IeUNIt NC TKaHtNIF, the HNIIePUNGOeGtP RNDSO TPPaJG the CaIPt 40 aOeNJITZP NC TUNeZ. theG,
+RheG T SaeDteGTGt RaPheO, CNI eYTZUSe, tN IeBDePt ZNIeTIINRP, he RTP tN RIate the HNIIePUNGOaGJ
+aOeNJITZ Tt T PUeHaCaeO USTHeNG TG NIOaGTIF OaPUTtHh TGO PtTZU haP PeTS NG at.aG HhaGT'P JIeTt
+GeaJhANI tN the RePt, aGOaT, RhNPe HaKaSaMTtaNGSaLeRaPe OeKeSNUeO eTISF TGO tN haJh ePtTte,
+PeKeITS CNIZP NC PeHIetHNZZDGaHTtaNGP ReIe LGNRG TGO, T UUTIeGtSF, UITHtaHeO. the TIthT-PTPtIT,
+T HSTPPaH RNIL NG PtTteHITCt TttIaADteO tN LTDtaSFT, aG OePHIaAaGJthe ePUaNGTJe PeIKaHe NC
+aGOaT TP UITHtaHTSSF IaOOSaGJ the HNDGtIF RathP UaeP, IeHNZZeGOeO thTt the NCCaHeIP NC the
+aGPtatDteP NC £ PUaNGTJe JaKetheaI PUaeP theaI TPPaJGZeGtP AF PeHIet RIataGJ.UeIhTUP ZNPt
+aGteIePtaGJ tN HIFUtNSNJaPtP, TZTteDI NIUINCePPaNGTS, aP thTt KTtPFTFTGT'P CTZNDP teYtANNL
+NC eINtaHP, the LTZTPDtIT,SaPtP PeHIet RIataGJ TP NGe NC the 64 TItP, NI FNJTP, thTt RNZeGPhNDSO
+LGNR TGO UITHtaHe. the CNDIth JIeTt HaKaSaMTtaNG NC TGtaBDatF, theZePNUN-tTZaTG, ITtheI
+UTITSSeSeO eJFUt eTISF aG atP HIFUtNJITUhaHeKNSDtaNG, ADt theG PDIUTPPeO at. thDP, aG the
+STPt UeIaNO NC HDGeaCNIZRIataGJ, aG HNSNUhNGP RIatteG Tt DIDL (aG UIePeGt-OTF aITB) DGOeI
+thePeSeDHaO LaGJP aG the STPt CeR PHNIe FeTIP AeCNIe the HhIaPtaTG eIT,NHHTPaNGTS PHIaAeP
+HNGKeIteO theaI GTZeP aGtN GDZAeIP. theeGHaUheIZeGt—aC PDHh at Ae—ZTF hTKe AeeG NGSF CNI
+TZDPeZeGt NI tNPhNR NCC.
+\end{lstlisting}
+
+\vspace{9cm}
+
+\subsection*{Step 3}
+Observing occurrences of \texttt{tN} i found out that the only variant that had sense is \texttt{to}, so the crypted \texttt{N} is \texttt{o} . After that , occured a word \texttt{otheI}, so i figured out that it might be \texttt{other}, and the mapping becomes like this: \texttt{I} -> \texttt{R} and after further examining \texttt{PhortePt}, it became clear that \texttt{P} -> \texttt{s}.
+
+\textbf{Iteration 3:} 
+
+\[
+N \to O, \quad I \to R, \quad P \to S
+\]
+
+\begin{lstlisting}
+the TOOataoG oC seHreHF to the trTGsCorZTtaoGs UroODHeOHrFUtoJrTUhF. trDe, at RTs Zore oC T
+JTZe thTG TGFthaGJ eSse—at soDJhtto OeSTF HoZUreheGsaoG Cor oGSF the shortest UossaASe
+taZe, Got theSoGJest—TGO the HrFUtTGTSFsas RTs, SaLeRase, EDst T UDMMSe. eJFUt's RTsthDs T
+BDTsa HrFUtoSoJF aG HoGtrTst to the OeTOSF seraoDs sHaeGHe oC toOTF.Fet JreTt thaGJs hTKe
+sZTSS AeJaGGaGJs, TGO these haeroJSFUhs OaOaGHSDOe, thoDJh aG TG aZUerCeHt CTshaoG, the tRo
+eSeZeGts oC seHreHF TGOtrTGsCorZTtaoG thTt HoZUrase the esseGtaTS TttraADtes oC the
+sHaeGHe. TGOso HrFUtoSoJF RTs AorG. aG ats Carst 3,000 FeTrs, at OaO Got JroR steTOaSF.
+HrFUtoSoJF TroseaGOeUeGOeGtSF aG ZTGF USTHes, TGO aG Zost oC theZ at OaeO the OeTths oCats
+HaKaSaMTtaoGs. aG other USTHes, at sDrKaKeO, eZAeOOeO aG T SaterTtDre,TGO CroZ thas the
+GeYt JeGerTtaoG HoDSO HSaZA to haJher SeKeSs.ADt UroJress RTs sSoR TGO EerLF. Zore RTs Sost thTG
+retTaGeO. ZDHh oC thehastorF oC HrFUtoSoJF oC thas taZe as T UTtHhRorL, T HrTMF BDaSt
+oCDGreSTteO ateZs, sUroDtaGJ, CSoDrashaGJ, RatheraGJ. oGSF toRTrO theResterG reGTassTGHe
+Ooes the THHretaGJ LGoRSeOJe AeJaG to ADaSO DU TZoZeGtDZ. the storF oC HrFUtoSoJF ODraGJ
+these FeTrs as, aG other RorOs,eYTHtSF the storF oC ZTGLaGO. HhaGT, the oGSF haJh HaKaSaMTtaoG
+oC TGtaBDatF to Dse aOeoJrTUhaHRrataGJ, seeZs GeKer to hTKe OeKeSoUeO ZDHh reTS HrFUtoJrTUhF
+—UerhTUs Cor thTt reTsoG. aG oGe HTse LGoRG Cor ZaSatTrF UDrUoses, the11th-HeGtDrF
+HoZUaSTtaoG, RD-HhaGJ tsDGJ-FTo ("esseGtaTSs CroZ ZaSatTrFHSTssaHs"), reHoZZeGOeO T trDe aC
+sZTSS HoOe. to T Sast oC 40 USTaGteYtateZs, rTGJaGJ CroZ reBDests Cor AoRs TGO TrroRs to the
+reUort oC TKaHtorF, the HorresUoGOeGts RoDSO TssaJG the Carst 40 aOeoJrTZs oC TUoeZ. theG,
+RheG T SaeDteGTGt RasheO, Cor eYTZUSe, to reBDest ZoreTrroRs, he RTs to Rrate the HorresUoGOaGJ
+aOeoJrTZ Tt T sUeHaCaeO USTHeoG TG orOaGTrF OasUTtHh TGO stTZU has seTS oG at.aG HhaGT's JreTt
+GeaJhAor to the Rest, aGOaT, Rhose HaKaSaMTtaoGSaLeRase OeKeSoUeO eTrSF TGO to haJh estTte,
+seKerTS CorZs oC seHretHoZZDGaHTtaoGs Rere LGoRG TGO, T UUTreGtSF, UrTHtaHeO. the TrthT-sTstrT,
+T HSTssaH RorL oG stTteHrTCt TttraADteO to LTDtaSFT, aG OesHraAaGJthe esUaoGTJe serKaHe oC
+aGOaT Ts UrTHtaHTSSF raOOSaGJ the HoDGtrF Raths Uaes, reHoZZeGOeO thTt the oCCaHers oC the
+aGstatDtes oC £ sUaoGTJe JaKethear sUaes thear TssaJGZeGts AF seHret RrataGJ.UerhTUs Zost
+aGterestaGJ to HrFUtoSoJasts, TZTteDr orUroCessaoGTS, as thTt KTtsFTFTGT's CTZoDs teYtAooL
+oC erotaHs, the LTZTsDtrT,Sasts seHret RrataGJ Ts oGe oC the 64 Trts, or FoJTs, thTt RoZeGshoDSO
+LGoR TGO UrTHtaHe. the CoDrth JreTt HaKaSaMTtaoG oC TGtaBDatF, theZesoUo-tTZaTG, rTther
+UTrTSSeSeO eJFUt eTrSF aG ats HrFUtoJrTUhaHeKoSDtaoG, ADt theG sDrUTsseO at. thDs, aG the
+STst UeraoO oC HDGeaCorZRrataGJ, aG HoSoUhoGs RratteG Tt DrDL (aG UreseGt-OTF arTB) DGOer
+theseSeDHaO LaGJs aG the STst CeR sHore FeTrs AeCore the HhrastaTG erT,oHHTsaoGTS sHraAes
+HoGKerteO thear GTZes aGto GDZAers. theeGHaUherZeGt—aC sDHh at Ae—ZTF hTKe AeeG oGSF Cor
+TZDseZeGt or toshoR oCC.
+\end{lstlisting}
+
+
+\vspace{9cm}
+
+
+\subsection*{Step 4}
+I focused on unmistakable words such as \texttt{oCC} and \texttt{CXrst}, \texttt{storF} and \texttt{yeTrs}, which suggested the following mappings:
+
+\[
+C \to F, \quad F \to Y, \quad T \to A, \quad X \to I 
+\]
+
+\begin{lstlisting}
+the aOOitioG of seHreHy to the traGsforZatioGs UroODHeOHryUtoJraUhy. trDe, it Ras Zore of a
+JaZe thaG aGythiGJ eSse—it soDJhtto OeSay HoZUreheGsioG for oGSy the shortest UossiASe
+tiZe, Got theSoGJest—aGO the HryUtaGaSysis Ras, SiLeRise, EDst a UDMMSe. eJyUt's RasthDs a
+BDasi HryUtoSoJy iG HoGtrast to the OeaOSy serioDs sHieGHe of toOay.yet Jreat thiGJs haKe
+sZaSS AeJiGGiGJs, aGO these hieroJSyUhs OiOiGHSDOe, thoDJh iG aG iZUerfeHt fashioG, the tRo
+eSeZeGts of seHreHy aGOtraGsforZatioG that HoZUrise the esseGtiaS attriADtes of the
+sHieGHe. aGOso HryUtoSoJy Ras AorG. iG its first 3,000 years, it OiO Got JroR steaOiSy.
+HryUtoSoJy aroseiGOeUeGOeGtSy iG ZaGy USaHes, aGO iG Zost of theZ it OieO the Oeaths ofits
+HiKiSiMatioGs. iG other USaHes, it sDrKiKeO, eZAeOOeO iG a SiteratDre,aGO froZ this the
+GeYt JeGeratioG HoDSO HSiZA to hiJher SeKeSs.ADt UroJress Ras sSoR aGO EerLy. Zore Ras Sost thaG
+retaiGeO. ZDHh of thehistory of HryUtoSoJy of this tiZe is a UatHhRorL, a HraMy BDiSt
+ofDGreSateO iteZs, sUroDtiGJ, fSoDrishiGJ, RitheriGJ. oGSy toRarO theResterG reGaissaGHe
+Ooes the aHHretiGJ LGoRSeOJe AeJiG to ADiSO DU aZoZeGtDZ. the story of HryUtoSoJy ODriGJ
+these years is, iG other RorOs,eYaHtSy the story of ZaGLiGO. HhiGa, the oGSy hiJh HiKiSiMatioG
+of aGtiBDity to Dse iOeoJraUhiHRritiGJ, seeZs GeKer to haKe OeKeSoUeO ZDHh reaS HryUtoJraUhy
+—UerhaUs for that reasoG. iG oGe Hase LGoRG for ZiSitary UDrUoses, the11th-HeGtDry
+HoZUiSatioG, RD-HhiGJ tsDGJ-yao ("esseGtiaSs froZ ZiSitaryHSassiHs"), reHoZZeGOeO a trDe if
+sZaSS HoOe. to a Sist of 40 USaiGteYtiteZs, raGJiGJ froZ reBDests for AoRs aGO arroRs to the
+reUort of aKiHtory, the HorresUoGOeGts RoDSO assiJG the first 40 iOeoJraZs of aUoeZ. theG,
+RheG a SieDteGaGt RisheO, for eYaZUSe, to reBDest ZorearroRs, he Ras to Rrite the HorresUoGOiGJ
+iOeoJraZ at a sUeHifieO USaHeoG aG orOiGary OisUatHh aGO staZU his seaS oG it.iG HhiGa's Jreat
+GeiJhAor to the Rest, iGOia, Rhose HiKiSiMatioGSiLeRise OeKeSoUeO earSy aGO to hiJh estate,
+seKeraS forZs of seHretHoZZDGiHatioGs Rere LGoRG aGO, a UUareGtSy, UraHtiHeO. the artha-sastra,
+a HSassiH RorL oG stateHraft attriADteO to LaDtiSya, iG OesHriAiGJthe esUioGaJe serKiHe of
+iGOia as UraHtiHaSSy riOOSiGJ the HoDGtry Riths Uies, reHoZZeGOeO that the offiHers of the
+iGstitDtes of £ sUioGaJe JiKetheir sUies their assiJGZeGts Ay seHret RritiGJ.UerhaUs Zost
+iGterestiGJ to HryUtoSoJists, aZateDr orUrofessioGaS, is that KatsyayaGa's faZoDs teYtAooL
+of erotiHs, the LaZasDtra,Sists seHret RritiGJ as oGe of the 64 arts, or yoJas, that RoZeGshoDSO
+LGoR aGO UraHtiHe. the foDrth Jreat HiKiSiMatioG of aGtiBDity, theZesoUo-taZiaG, rather
+UaraSSeSeO eJyUt earSy iG its HryUtoJraUhiHeKoSDtioG, ADt theG sDrUasseO it. thDs, iG the
+Sast UerioO of HDGeiforZRritiGJ, iG HoSoUhoGs RritteG at DrDL (iG UreseGt-Oay iraB) DGOer
+theseSeDHiO LiGJs iG the Sast feR sHore years Aefore the HhristiaG era,oHHasioGaS sHriAes
+HoGKerteO their GaZes iGto GDZAers. theeGHiUherZeGt—if sDHh it Ae—Zay haKe AeeG oGSy for
+aZDseZeGt or toshoR off.
+\end{lstlisting}
+
+
+\vspace{9cm}
+
+\subsection*{Step 5}
+As the text became clearer, I identified words with unique spellings like \texttt{traGsforZatioGs}, \texttt{serioDs} and \texttt{anythinJ} . From these, I deduced:
+
+\[
+G \to N, \quad Z \to M, \quad D \to U, \quad J \to G
+\]
+
+\begin{lstlisting}
+the aOOition of seHreHy to the transformations UroOuHeOHryUtograUhy. true, it Ras more of a
+game than anything eSse—it soughtto OeSay HomUrehension for onSy the shortest UossiASe
+time, not theSongest—anO the HryUtanaSysis Ras, SiLeRise, Eust a UuMMSe. egyUt's Rasthus a
+Buasi HryUtoSogy in Hontrast to the OeaOSy serious sHienHe of toOay.yet great things haKe
+smaSS Aeginnings, anO these hierogSyUhs OiOinHSuOe, though in an imUerfeHt fashion, the tRo
+eSements of seHreHy anOtransformation that HomUrise the essentiaS attriAutes of the
+sHienHe. anOso HryUtoSogy Ras Aorn. in its first 3,000 years, it OiO not groR steaOiSy.
+HryUtoSogy aroseinOeUenOentSy in many USaHes, anO in most of them it OieO the Oeaths ofits
+HiKiSiMations. in other USaHes, it surKiKeO, emAeOOeO in a Siterature,anO from this the
+neYt generation HouSO HSimA to higher SeKeSs.Aut Urogress Ras sSoR anO EerLy. more Ras Sost than
+retaineO. muHh of thehistory of HryUtoSogy of this time is a UatHhRorL, a HraMy BuiSt
+ofunreSateO items, sUrouting, fSourishing, Rithering. onSy toRarO theRestern renaissanHe
+Ooes the aHHreting LnoRSeOge Aegin to AuiSO uU amomentum. the story of HryUtoSogy Ouring
+these years is, in other RorOs,eYaHtSy the story of manLinO. Hhina, the onSy high HiKiSiMation
+of antiBuity to use iOeograUhiHRriting, seems neKer to haKe OeKeSoUeO muHh reaS HryUtograUhy
+—UerhaUs for that reason. in one Hase LnoRn for miSitary UurUoses, the11th-Hentury
+HomUiSation, Ru-Hhing tsung-yao ("essentiaSs from miSitaryHSassiHs"), reHommenOeO a true if
+smaSS HoOe. to a Sist of 40 USainteYtitems, ranging from reBuests for AoRs anO arroRs to the
+reUort of aKiHtory, the HorresUonOents RouSO assign the first 40 iOeograms of aUoem. then,
+Rhen a Sieutenant RisheO, for eYamUSe, to reBuest morearroRs, he Ras to Rrite the HorresUonOing
+iOeogram at a sUeHifieO USaHeon an orOinary OisUatHh anO stamU his seaS on it.in Hhina's great
+neighAor to the Rest, inOia, Rhose HiKiSiMationSiLeRise OeKeSoUeO earSy anO to high estate,
+seKeraS forms of seHretHommuniHations Rere LnoRn anO, a UUarentSy, UraHtiHeO. the artha-sastra,
+a HSassiH RorL on stateHraft attriAuteO to LautiSya, in OesHriAingthe esUionage serKiHe of
+inOia as UraHtiHaSSy riOOSing the Hountry Riths Uies, reHommenOeO that the offiHers of the
+institutes of £ sUionage giKetheir sUies their assignments Ay seHret Rriting.UerhaUs most
+interesting to HryUtoSogists, amateur orUrofessionaS, is that Katsyayana's famous teYtAooL
+of erotiHs, the Lamasutra,Sists seHret Rriting as one of the 64 arts, or yogas, that RomenshouSO
+LnoR anO UraHtiHe. the fourth great HiKiSiMation of antiBuity, themesoUo-tamian, rather
+UaraSSeSeO egyUt earSy in its HryUtograUhiHeKoSution, Aut then surUasseO it. thus, in the
+Sast UerioO of HuneiformRriting, in HoSoUhons Rritten at uruL (in Uresent-Oay iraB) unOer
+theseSeuHiO Lings in the Sast feR sHore years Aefore the Hhristian era,oHHasionaS sHriAes
+HonKerteO their names into numAers. theenHiUherment—if suHh it Ae—may haKe Aeen onSy for
+amusement or toshoR off.
+\end{lstlisting}
+
+
+\vspace{9cm}
+
+
+\subsection*{Step 6}
+Continuing this iterative process, I encountered words such as \texttt{seHret},  \texttt{Rriting}, \texttt{numAers} and \texttt{aOOition} which led to the substitutions:
+
+\[
+H \to C, \quad R \to W, \quad A \to B, \quad O \to D
+\]
+
+\begin{lstlisting}
+the addition of secrecy to the transformations UroducedcryUtograUhy. true, it was more of a
+game than anything eSse—it soughtto deSay comUrehension for onSy the shortest UossibSe
+time, not theSongest—and the cryUtanaSysis was, SiLewise, Eust a UuMMSe. egyUt's wasthus a
+Buasi cryUtoSogy in contrast to the deadSy serious science of today.yet great things haKe
+smaSS beginnings, and these hierogSyUhs didincSude, though in an imUerfect fashion, the two
+eSements of secrecy andtransformation that comUrise the essentiaS attributes of the
+science. andso cryUtoSogy was born. in its first 3,000 years, it did not grow steadiSy.
+cryUtoSogy aroseindeUendentSy in many USaces, and in most of them it died the deaths ofits
+ciKiSiMations. in other USaces, it surKiKed, embedded in a Siterature,and from this the
+neYt generation couSd cSimb to higher SeKeSs.but Urogress was sSow and EerLy. more was Sost than
+retained. much of thehistory of cryUtoSogy of this time is a UatchworL, a craMy BuiSt
+ofunreSated items, sUrouting, fSourishing, withering. onSy toward thewestern renaissance
+does the accreting LnowSedge begin to buiSd uU amomentum. the story of cryUtoSogy during
+these years is, in other words,eYactSy the story of manLind. china, the onSy high ciKiSiMation
+of antiBuity to use ideograUhicwriting, seems neKer to haKe deKeSoUed much reaS cryUtograUhy
+—UerhaUs for that reason. in one case Lnown for miSitary UurUoses, the11th-century
+comUiSation, wu-ching tsung-yao ("essentiaSs from miSitarycSassics"), recommended a true if
+smaSS code. to a Sist of 40 USainteYtitems, ranging from reBuests for bows and arrows to the
+reUort of aKictory, the corresUondents wouSd assign the first 40 ideograms of aUoem. then,
+when a Sieutenant wished, for eYamUSe, to reBuest morearrows, he was to write the corresUonding
+ideogram at a sUecified USaceon an ordinary disUatch and stamU his seaS on it.in china's great
+neighbor to the west, india, whose ciKiSiMationSiLewise deKeSoUed earSy and to high estate,
+seKeraS forms of secretcommunications were Lnown and, a UUarentSy, Uracticed. the artha-sastra,
+a cSassic worL on statecraft attributed to LautiSya, in describingthe esUionage serKice of
+india as UracticaSSy riddSing the country withs Uies, recommended that the officers of the
+institutes of £ sUionage giKetheir sUies their assignments by secret writing.UerhaUs most
+interesting to cryUtoSogists, amateur orUrofessionaS, is that Katsyayana's famous teYtbooL
+of erotics, the Lamasutra,Sists secret writing as one of the 64 arts, or yogas, that womenshouSd
+Lnow and Uractice. the fourth great ciKiSiMation of antiBuity, themesoUo-tamian, rather
+UaraSSeSed egyUt earSy in its cryUtograUhiceKoSution, but then surUassed it. thus, in the
+Sast Ueriod of cuneiformwriting, in coSoUhons written at uruL (in Uresent-day iraB) under
+theseSeucid Lings in the Sast few score years before the christian era,occasionaS scribes
+conKerted their names into numbers. theenciUherment—if such it be—may haKe been onSy for
+amusement or toshow off.
+\end{lstlisting}
+
+
+\vspace{9cm}
+
+
+\subsection*{Step 7}
+Further analysis revealed words including \texttt{Sieutenant}, \texttt{comUrehension}, \texttt{haKe}, and \texttt{liLewise}, yielding:
+
+\[
+S \to L, \quad U \to P, \quad K \to V, \quad L \to K
+    \]
+
+\begin{lstlisting}[escapechar=§]
+the addition of secrecy to the transformations producedcryptography. true, it was more of a
+game than anything else—it soughtto delay comprehension for only the shortest possible
+time, not thelongest—and the cryptanalysis was, likewise, Eust a puMMle. egypt's wasthus a
+Buasi cryptology in contrast to the deadly serious science of today.yet great things have
+small beginnings, and these hieroglyphs didinclude, though in an imperfect fashion, the two
+elements of secrecy andtransformation that comprise the essential attributes of the
+science. andso cryptology was born. in its first 3,000 years, it did not grow steadily.
+cryptology aroseindependently in many places, and in most of them it died the deaths ofits
+civiliMations. in other places, it survived, embedded in a literature,and from this the
+neYt generation could climb to higher levels.but progress was slow and Eerky. more was lost than
+retained. much of thehistory of cryptology of this time is a patchwork, a craMy Built
+ofunrelated items, sprouting, flourishing, withering. only toward thewestern renaissance
+does the accreting knowledge begin to build up amomentum. the story of cryptology during
+these years is, in other words,eYactly the story of mankind. china, the only high civiliMation
+of antiBuity to use ideographicwriting, seems never to have developed much real cryptography
+—perhaps for that reason. in one case known for military purposes, the11th-century
+compilation, wu-ching tsung-yao ("essentials from militaryclassics"), recommended a true if
+small code. to a list of 40 plainteYtitems, ranging from reBuests for bows and arrows to the
+report of avictory, the correspondents would assign the first 40 ideograms of apoem. then,
+when a lieutenant wished, for eYample, to reBuest morearrows, he was to write the corresponding
+ideogram at a specified placeon an ordinary dispatch and stamp his seal on it.in china's great
+neighbor to the west, india, whose civiliMationlikewise developed early and to high estate,
+several forms of secretcommunications were known and, a pparently, practiced. the artha-sastra,
+a classic work on statecraft attributed to kautilya, in describingthe espionage service of
+india as practically riddling the country withs pies, recommended that the officers of the
+institutes of £ spionage givetheir spies their assignments by secret writing.perhaps most
+interesting to cryptologists, amateur orprofessional, is that vatsyayana's famous teYtbook
+of erotics, the kamasutra,lists secret writing as one of the 64 arts, or yogas, that womenshould
+know and practice. the fourth great civiliMation of antiBuity, themesopo-tamian, rather
+paralleled egypt early in its cryptographicevolution, but then surpassed it. thus, in the
+last period of cuneiformwriting, in colophons written at uruk (in present-day iraB) under
+theseleucid kings in the last few score years before the christian era,occasional scribes
+converted their names into numbers. theencipherment—if such it be—may have been only for
+amusement or toshow off.
+\end{lstlisting}
+
+
+\vspace{9cm}
+
+
+\subsection*{Step 8}
+Applying the same method to terms such as \texttt{Eust}, \texttt{puMMle}, \texttt{liLe}, \texttt{civiliMation}, \texttt{eYactly} I completed the letter substitutions:
+
+\[
+E \to J, \quad M \to Z, \quad B \to Q, \quad Y \to X
+\]
+
+This resulted in the final deciphered message after the eighth iteration.
+
+
+\section{Final Deciphered Text}
+\begin{lstlisting}
+the addition of secrecy to the transformations producedcryptography. true, it was more of a
+game than anything else—it soughtto delay comprehension for only the shortest possible
+time, not thelongest—and the cryptanalysis was, likewise, just a puzzle. egypt's wasthus a
+quasi cryptology in contrast to the deadly serious science of today.yet great things have
+small beginnings, and these hieroglyphs didinclude, though in an imperfect fashion, the two
+elements of secrecy andtransformation that comprise the essential attributes of the
+science. andso cryptology was born. in its first 3,000 years, it did not grow steadily.
+cryptology aroseindependently in many places, and in most of them it died the deaths ofits
+civilizations. in other places, it survived, embedded in a literature,and from this the
+next generation could climb to higher levels.but progress was slow and jerky. more was lost than
+retained. much of thehistory of cryptology of this time is a patchwork, a crazy quilt
+ofunrelated items, sprouting, flourishing, withering. only toward thewestern renaissance
+does the accreting knowledge begin to build up amomentum. the story of cryptology during
+these years is, in other words,exactly the story of mankind. china, the only high civilization
+of antiquity to use ideographicwriting, seems never to have developed much real cryptography
+—perhaps for that reason. in one case known for military purposes, the11th-century
+compilation, wu-ching tsung-yao ("essentials from militaryclassics"), recommended a true if
+small code. to a list of 40 plaintextitems, ranging from requests for bows and arrows to the
+report of avictory, the correspondents would assign the first 40 ideograms of apoem. then,
+when a lieutenant wished, for example, to request morearrows, he was to write the corresponding
+ideogram at a specified placeon an ordinary dispatch and stamp his seal on it.in china's great
+neighbor to the west, india, whose civilizationlikewise developed early and to high estate,
+several forms of secretcommunications were known and, a pparently, practiced. the artha-sastra,
+a classic work on statecraft attributed to kautilya, in describingthe espionage service of
+india as practically riddling the country withs pies, recommended that the officers of the
+institutes of £ spionage givetheir spies their assignments by secret writing.perhaps most
+interesting to cryptologists, amateur orprofessional, is that vatsyayana's famous textbook
+of erotics, the kamasutra,lists secret writing as one of the 64 arts, or yogas, that womenshould
+know and practice. the fourth great civilization of antiquity, themesopo-tamian, rather
+paralleled egypt early in its cryptographicevolution, but then surpassed it. thus, in the
+last period of cuneiformwriting, in colophons written at uruk (in present-day iraq) under
+theseleucid kings in the last few score years before the christian era,occasional scribes
+converted their names into numbers. theencipherment—if such it be—may have been only for
+amusement or toshow off.
+\end{lstlisting}
+\vspace{9cm}
+\section{Cipher Key Table}
+\begin{center}
+\begin{tabularx}{\textwidth}{c|*{26}{>{\centering\arraybackslash}X}}
+\textbf{Plaintext Letter} & A & B & C & D & E & F & G & H & I & J & K & L & M & N & O & P & Q & R & S & T & U & V & W & X & Y & Z \\
+\midrule
+\textbf{Ciphertext Letter} & T & A & H & O & V & C & J & Q & X & E & L & S & Z & G & N & U & B & I & P & W & D & K & R & Y & F & M \\
+\end{tabularx}
+\end{center}
+\vspace{0.5cm}
+\noindent
+\textbf{Key characteristics:} This monoalphabetic substitution cipher uses a fixed one-to-one letter mapping that remains consistent throughout the entire text. The substitution pattern was discovered through manual frequency analysis rather than through any systematic mathematical formula.
+
+\medskip
+
+\noindent
+\textbf{How the key was discovered:}
+\begin{itemize}
+    \item Started with frequency analysis to identify the most common letters (V, W, T appeared most frequently)
+    \item Used common word patterns like \texttt{WQV} (which turned out to be "the") to make initial substitutions
+    \item Iteratively tested substitutions against digraphs (letter pairs) and trigraphs (three-letter combinations)
+    \item Verified each hypothesis by checking if the resulting partial text made linguistic sense
+    \item Refined the key through 8 iterations of manual substitution and validation
+\end{itemize}
+
+\noindent
+The vulnerability of this cipher lies in the fact that the same plaintext letter always maps to the same ciphertext letter, which preserves the frequency distribution and structural patterns of the original language, making it susceptible to frequency analysis attacks.
+
+
+\section{Conclusions}
+
+In this laboratory work, I successfully broke a monoalphabetic substitution cipher using manual frequency analysis techniques. The process demonstrated the importance of understanding statistical properties of natural language and how they can be exploited in cryptanalysis.
+
+\textbf{Key learnings:}
+\begin{itemize}
+    \item Frequency analysis is a powerful technique for breaking simple substitution ciphers
+    \item Pattern recognition and linguistic intuition are essential complements to statistical analysis
+    \item The iterative process of hypothesis testing and refinement is crucial for success
+    \item Context and partial decryption help validate substitution choices
+    \item Monoalphabetic ciphers, despite appearing complex, are vulnerable to systematic analysis
+\end{itemize}
+
+The manual approach using the online tool provided valuable insight into the cryptanalysis process. While automated tools could potentially speed up some aspects, the human element—understanding language patterns, making educated guesses, and recognizing when partial text makes sense—proved invaluable throughout the decryption process.
+
+This exercise reinforced the fundamental principle that security through obscurity is insufficient; modern cryptography requires mathematical foundations that resist even sophisticated statistical attacks.
+
+\clearpage
+\section{Screenshots of Process}
+
+\centering
+\begin{minipage}[t]{\textwidth}
+  
+  \includegraphics[width=\linewidth]{Step1.png}
+  \captionof{figure}{Step 1}
+\end{minipage}
+
+
+\begin{minipage}[t]{\textwidth}
+  \includegraphics[width=\linewidth]{Step2.png}
+  \captionof{figure}{Step 2}
+\end{minipage}
+
+
+\begin{minipage}[t]{\textwidth}
+  \includegraphics[width=\linewidth]{Step3.png}
+  \captionof{figure}{Step 3}
+\end{minipage}
+
+
+
+\begin{minipage}[t]{\textwidth}
+  \includegraphics[width=\linewidth]{Step4.png}
+  \captionof{figure}{Step 4}
+\end{minipage}
+
+
+\begin{minipage}[t]{\textwidth}
+  \includegraphics[width=\linewidth]{Step5.png}
+  \captionof{figure}{Step 5}
+\end{minipage}
+
+
+
+\begin{minipage}[t]{\textwidth}
+  \includegraphics[width=\linewidth]{Step6.png}
+  \captionof{figure}{Step 6}
+\end{minipage}
+
+
+
+\begin{minipage}[t]{\textwidth}
+  \includegraphics[width=\linewidth]{Step7.png}
+  \captionof{figure}{Step 7}
+\end{minipage}
+
+
+\begin{minipage}[t]{\textwidth}
+  \includegraphics[width=\linewidth]{Step8.png}
+  \captionof{figure}{Step 8}
+\end{minipage}
+
+
+\end{document}
