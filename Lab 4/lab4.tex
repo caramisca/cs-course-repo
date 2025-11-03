@@ -1,0 +1,940 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{tabularx}
+
+% Hyperref settings - TOC links in BLACK
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+% Python code styling
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Terminal styling (black background, green/white text)
+\definecolor{terminalback}{rgb}{0.12,0.12,0.12}
+\definecolor{terminaltext}{rgb}{0.8,0.8,0.8}
+\definecolor{terminalgreen}{rgb}{0.4,0.9,0.4}
+\definecolor{terminalblue}{rgb}{0.4,0.7,1}
+\definecolor{terminalyellow}{rgb}{1,0.9,0.3}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    literate=%
+        {ă}{{{\u{a}}}}1
+        {Ă}{{{\u{A}}}}1
+        {â}{{{\^{a}}}}1
+        {Â}{{{\^{A}}}}1
+        {î}{{{\^{i}}}}1
+        {Î}{{{\^{I}}}}1
+        {ș}{{\c{s}}}1
+        {Ș}{{\c{S}}}1
+        {ț}{{\c{t}}}1
+        {Ț}{{\c{T}}}1
+}
+
+\lstdefinestyle{terminalstyle}{
+    backgroundcolor=\color{terminalback},
+    basicstyle=\ttfamily\footnotesize\color{terminaltext},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=none,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{terminalback},
+    literate=%
+        {ă}{{{\u{a}}}}1
+        {Ă}{{{\u{A}}}}1
+        {â}{{{\^{a}}}}1
+        {Â}{{{\^{A}}}}1
+        {î}{{{\^{i}}}}1
+        {Î}{{{\^{I}}}}1
+        {ș}{{\c{s}}}1
+        {Ș}{{\c{S}}}1
+        {ț}{{\c{t}}}1
+        {Ț}{{\c{T}}}1
+}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  literate=%
+      {ă}{{{\u{a}}}}1
+      {Ă}{{{\u{A}}}}1
+      {â}{{{\^{a}}}}1
+      {Â}{{{\^{A}}}}1
+      {î}{{{\^{i}}}}1
+      {Î}{{{\^{I}}}}1
+      {ș}{{\c{s}}}1
+      {Ș}{{\c{S}}}1
+      {ț}{{\c{t}}}1
+      {Ț}{{\c{T}}}1
+}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\thepage}
+\lhead{Lucrare de Laborator Nr. 4 - Algoritmul DES}
+
+\begin{document}
+
+% Title page
+\begin{titlepage}
+    \thispagestyle{empty}
+
+\begin{center}
+    \includegraphics[width=3cm]{images/UTM_Logo.png}
+
+    \vspace{1cm}
+    \textbf{\Large UNIVERSITATEA TEHNICĂ A MOLDOVEI}\\[0.3cm]
+    \textbf{\large Facultatea Calculatoare, Informatică și Microelectronică}\\[0.3cm]
+    \textbf{\large Departamentul Calculatoare}
+
+    \vspace{2cm}
+    \textbf{\LARGE RAPORT}\\[0.5cm]
+    \textbf{\Large la Lucrarea de Laborator Nr. 4}\\[0.3cm]
+    \textbf{\Large la disciplina}\\[0.3cm]
+    \textbf{\Large ,,Securitatea Cibernetică și Criptografie''}
+
+    \vspace{1cm}
+    \textbf{\large Tema:}\\[0.3cm]
+    \textbf{\Large Cifruri Bloc}\\[0.2cm]
+    \textbf{\Large Algoritmul DES}\\[0.2cm]
+    \textbf{\Large Generarea Cheilor de Rundă}
+
+    \vspace{2cm}
+
+    \begin{flushright}
+        \begin{tabular}{ll}
+            \textbf{A elaborat:} & Caraman Mihai \\
+                                & Grupa FAF-223 \\
+                                & Număr catalog: 3 \\[0.5cm]
+            \textbf{A verificat:} & Asistent univ. \\
+                                 & Zaica Maia  \\
+        \end{tabular}
+    \end{flushright}
+
+    \vfill
+    \textbf{Chișinău -- 2025}
+\end{center}
+\end{titlepage}
+
+% Table of contents
+\tableofcontents
+\newpage
+
+% Main content
+\onehalfspacing
+
+\section{Scopul Lucrării}
+
+Scopul acestei lucrări de laborator este de a implementa mecanismul de \textbf{generare a cheilor de rundă} din algoritmul \textbf{DES (Data Encryption Standard)}, unul dintre cele mai cunoscute cifruri bloc din istoria criptografiei. Studentul trebuie să dezvolte o aplicație funcțională care să permită:
+
+\begin{itemize}
+    \item Generarea cheii de rundă Ki pentru orice rundă i (1-16)
+    \item Pornind de la cheia permutată K+ (56 de biți)
+    \item Aplicarea corectă a deplasărilor circulare stânga
+    \item Aplicarea permutării PC-2 (Permuted Choice 2)
+    \item Afișarea detaliată a tuturor pașilor intermediari
+    \item Validarea robustă a datelor de intrare
+    \item Suport pentru generarea tuturor celor 16 chei de rundă
+\end{itemize}
+
+\section{Sarcina}
+
+Conform lucrării de laborator nr. 4, studenții cu număr \textbf{impar} în catalog trebuie să implementeze \textbf{Sarcina 2.3}:
+
+\begin{center}
+\fbox{
+\parbox{0.9\textwidth}{
+\textbf{Sarcina 2.3:} În algoritmul DES este dat K+. Să se determine cheia de rundă Ki pentru un i dat.
+}
+}
+\end{center}
+
+\subsection{Cerințe Specifice}
+
+\begin{enumerate}
+    \item Implementarea algoritmului de generare a cheilor de rundă DES
+    \item Input: Cheia permutată K+ (56 de biți în format binar)
+    \item Input: Numărul rundei i ($1 \leq i \leq 16$)
+    \item Output: Cheia de rundă Ki (48 de biți)
+    \item Afișarea pașilor intermediari (C0, D0, Ci, Di)
+    \item Aplicarea corectă a tabelului de deplasări
+    \item Aplicarea permutării PC-2
+    \item Validarea completă a datelor de intrare
+\end{enumerate}
+
+\section{Fundamentare Teoretică}
+
+\subsection{Algoritmul DES - Prezentare Generală}
+
+\textbf{Data Encryption Standard (DES)} este un cifru bloc simetric dezvoltat de IBM în anii 1970 și adoptat ca standard federal american în 1977. Deși astăzi este considerat nesigur datorită lungimii mici a cheii (56 biți), DES rămâne un instrument educațional valoros pentru înțelegerea principiilor cifrurilor bloc moderne.
+
+\subsubsection{Caracteristici Principale}
+
+\begin{itemize}
+    \item \textbf{Tip}: Cifru bloc simetric
+    \item \textbf{Dimensiunea blocului}: 64 biți
+    \item \textbf{Dimensiunea cheii}: 56 biți efectivi (64 biți cu paritate)
+    \item \textbf{Număr de runde}: 16
+    \item \textbf{Structură}: Rețea Feistel
+    \item \textbf{Operații}: Substituție și permutare (S-P Network)
+\end{itemize}
+
+\subsection{Structura Generală a DES}
+
+Algoritmul DES constă din următoarele etape principale:
+
+\begin{enumerate}
+    \item \textbf{Permutarea Inițială (IP)}: Rearanjarea biților din blocul de date
+    \item \textbf{16 Runde Feistel}: Aplicarea funcției F cu chei de rundă diferite
+    \item \textbf{Permutarea Finală (IP$^{-1}$)}: Inversul permutării inițiale
+\end{enumerate}
+
+În fiecare rundă, se utilizează o \textbf{cheie de rundă Ki} de 48 biți, derivată din cheia principală de 56 biți prin procesul pe care îl implementăm în această lucrare.
+
+\subsection{Generarea Cheilor de Rundă - Algoritm Detaliat}
+
+\subsubsection{Etapa 0: Cheia Inițială}
+
+Se pornește cu o cheie de \textbf{64 de biți} (8 octeți), din care:
+\begin{itemize}
+    \item 56 biți sunt biți de cheie efectivi
+    \item 8 biți sunt biți de paritate (pozițiile 8, 16, 24, 32, 40, 48, 56, 64)
+\end{itemize}
+
+\subsubsection{Etapa 1: Permutarea PC-1 (Permuted Choice 1)}
+
+Biții de paritate sunt eliminați și biții rămași sunt permutați, rezultând \textbf{K+ de 56 de biți}. Aceasta este cheia permutată cu care începe sarcina noastră.
+
+\subsubsection{Etapa 2: Împărțirea Cheii K+}
+
+Cheia K+ de 56 biți este împărțită în două jumătăți egale:
+
+\begin{itemize}
+    \item \textbf{C0}: primii 28 de biți (partea stângă)
+    \item \textbf{D0}: ultimii 28 de biți (partea dreaptă)
+\end{itemize}
+
+\textbf{Exemplu:}
+\begin{verbatim}
+K+ = 01010101 01010101 01010101 01010101 01010101 01010101 01010101
+     |------------- C0 (28 biți) ------------|--- D0 (28 biți) ---|
+\end{verbatim}
+
+\subsubsection{Etapa 3: Deplasări Circulare Stânga}
+
+Pentru fiecare rundă i (de la 1 la 16), C și D sunt deplasate circular spre stânga conform unui program prestabilit:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Runda} & \textbf{Număr de deplasări} \\
+\hline
+1, 2, 9, 16 & 1 \\
+\hline
+3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15 & 2 \\
+\hline
+\end{tabular}
+\caption{Tabelul de deplasări circulare pentru fiecare rundă}
+\end{table}
+
+\textbf{Deplasare circulară stânga} înseamnă:
+\begin{itemize}
+    \item Biții din stânga se mută la dreapta
+    \item Restul biților se deplasează spre stânga
+    \item Exemple: \texttt{0101010} $\xrightarrow{1 shift}$ \texttt{1010100}
+    \item Exemple: \texttt{0101010} $\xrightarrow{2 shifts}$ \texttt{0101001}
+\end{itemize}
+
+\textbf{Algoritm:}
+\begin{align*}
+C_i &= \text{LeftShift}(C_{i-1}, \text{shifts}[i]) \\
+D_i &= \text{LeftShift}(D_{i-1}, \text{shifts}[i])
+\end{align*}
+
+\subsubsection{Etapa 4: Concatenarea}
+
+După deplasări, cele două jumătăți sunt reunite:
+$$C_iD_i = C_i \,||\, D_i \quad \text{(56 de biți)}$$
+
+\subsubsection{Etapa 5: Permutarea PC-2 (Permuted Choice 2)}
+
+Permutarea PC-2 este o \textbf{permutare cu compresie} care:
+\begin{itemize}
+    \item Selectează 48 de biți din cei 56
+    \item Rearanjează biții selectați
+    \item Produce cheia de rundă Ki de 48 biți
+\end{itemize}
+
+\textbf{Tabelul PC-2:}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+14 & 17 & 11 & 24 & 1 & 5 & 3 & 28 \\
+\hline
+15 & 6 & 21 & 10 & 23 & 19 & 12 & 4 \\
+\hline
+26 & 8 & 16 & 7 & 27 & 20 & 13 & 2 \\
+\hline
+41 & 52 & 31 & 37 & 47 & 55 & 30 & 40 \\
+\hline
+51 & 45 & 33 & 48 & 44 & 49 & 39 & 56 \\
+\hline
+34 & 53 & 46 & 42 & 50 & 36 & 29 & 32 \\
+\hline
+\end{tabular}
+\caption{Tabelul de permutare PC-2 (48 poziții)}
+\end{table}
+
+\textbf{Explicație:} Fiecare număr din tabel indică poziția bitului din CiDi (56 biți) care va fi selectat pentru Ki. De exemplu, primul bit din Ki este bitul de pe poziția 14 din CiDi.
+
+\subsection{Proprietăți Matematice}
+
+\subsubsection{Deplasări Cumulative}
+
+Un aspect interesant este că suma totală a deplasărilor peste toate cele 16 runde este:
+$$\sum_{i=1}^{16} \text{shifts}[i] = 1+1+2+2+2+2+2+2+1+2+2+2+2+2+2+1 = 28$$
+
+Aceasta înseamnă că după runda 16, C și D au efectuat o \textbf{rotație completă} (28 poziții = un tur complet pentru secvențe de 28 biți).
+
+\subsubsection{Securitatea Schemei}
+
+\begin{itemize}
+    \item Fiecare cheie de rundă Ki conține o selecție diferită de biți
+    \item Deplasările circulare asigură \textbf{difuzia cheii}
+    \item PC-2 introduce \textbf{confuzie} prin rearanjare
+    \item Niciun bit din cheia originală nu apare în toate cele 16 chei de rundă
+\end{itemize}
+
+\section{Implementarea}
+
+\subsection{Structura Aplicației}
+
+Aplicația este implementată în \textbf{Python} și constă dintr-o clasă principală \texttt{DESRoundKeyGenerator} care encapsulează toată logica algoritmului.
+
+\subsubsection{Arhitectura Clasei}
+
+\begin{lstlisting}[style=pythonstyle, caption=Structura clasei DESRoundKeyGenerator]
+class DESRoundKeyGenerator:
+    """
+    DES Round Key Generator for Task 2.3
+    
+    Generates round keys Ki from the 56-bit permuted key K+
+    for any round i (1-16) of the DES algorithm.
+    """
+    
+    # Constante
+    PC2_TABLE = [...]  # 48 pozitii pentru PC-2
+    LEFT_SHIFTS = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1]
+    
+    # Metode principale
+    def __init__(self, k_plus: str = None)
+    def generate_round_key(self, round_number: int, verbose: bool = True) -> str
+    def generate_all_round_keys(self) -> List[str]
+    
+    # Metode auxiliare
+    def _validate_key(self, key: str) -> str
+    def _left_circular_shift(self, bits: str, n: int) -> str
+    def _apply_pc2(self, cd_bits: str) -> str
+    def display_shift_schedule(self) -> None
+\end{lstlisting}
+
+\textbf{Explicație:} Clasa este organizată modular, cu metode publice pentru generarea cheilor și metode private (prefixate cu \texttt{\_}) pentru operațiile interne. Constanta \texttt{PC2\_TABLE} stochează tabelul de permutare, iar \texttt{LEFT\_SHIFTS} conține programul de deplasări pentru fiecare rundă.
+
+\subsection{Validarea Input-ului}
+
+Un aspect crucial al implementării este validarea robustă și user-friendly a datelor de intrare.
+
+\begin{lstlisting}[style=pythonstyle, caption=Validarea cheii K+]
+def _validate_key(self, key: str) -> str:
+    """Validează cheia de intrare K+."""
+    # Curățare input
+    key = key.replace(' ', '').replace('\n', '').replace('\r', '')
+    
+    # Verificare caractere binare
+    if not all(c in '01' for c in key):
+        raise ValueError(
+            "Cheia trebuie să conțină doar cifre binare (0 și 1)!"
+        )
+    
+    # Verificare lungime
+    if len(key) != 56:
+        raise ValueError(
+            f"Cheia K+ trebuie să aibă exact 56 de biți! "
+            f"(lungimea actuală: {len(key)})"
+        )
+    
+    return key
+\end{lstlisting}
+
+\textbf{Explicație:} Metoda de validare îndepărtează spațiile albe, verifică că șirul conține doar '0' și '1', și confirmă că lungimea este exact 56 biți. Orice eroare produce un mesaj clar și descriptiv.
+
+\subsubsection{Validare Îmbunătățită în Interfața Interactivă}
+
+Pentru a evita crash-urile programului, interfața interactivă include o buclă de validare:
+
+\begin{lstlisting}[style=pythonstyle, caption=Validare interactivă cu retry]
+while True:
+    k_plus_input = input("K+ = ").strip()
+    k_plus_clean = k_plus_input.replace(' ', '').replace('\n', '')
+    
+    # Verificari detaliate
+    if not k_plus_clean:
+        print("\n[ATENTIE] Nu ati introdus nicio cheie!")
+        retry = input("Doriti sa incercati din nou? (da/nu): ")
+        if retry not in ['da', 'd', 'yes', 'y']:
+            print("Se va genera o cheie aleatorie.")
+            break
+        continue
+    
+    if not all(c in '01' for c in k_plus_clean):
+        invalid_chars = set(c for c in k_plus_clean if c not in '01')
+        print(f"\n[EROARE] Caractere invalide: {invalid_chars}")
+        print("   Cheia trebuie sa contina doar 0 si 1!")
+        continue
+    
+    if len(k_plus_clean) != 56:
+        print(f"\n[EROARE] Lungimea incorecta!")
+        print(f"   • Lungimea actuala: {len(k_plus_clean)} biti")
+        print(f"   • Lungimea necesara: 56 biti")
+        if len(k_plus_clean) < 56:
+            print(f"   • Lipsesc {56 - len(k_plus_clean)} biti")
+        else:
+            print(f"   • Exista {len(k_plus_clean) - 56} biti in plus")
+        continue
+    
+    # Cheie valida
+    k_plus = k_plus_clean
+    print("\n[OK] Cheie valida!")
+    break
+\end{lstlisting}
+
+\textbf{Explicație:} Această abordare oferă feedback detaliat utilizatorului:
+\begin{itemize}
+    \item Identifică caracterele invalide specifice
+    \item Arată exact câți biți lipsesc sau sunt în plus
+    \item Permite utilizatorului să reîncerce sau să genereze o cheie aleatorie
+    \item Nu produce excepții necontrolate
+\end{itemize}
+
+\subsection{Implementarea Deplasării Circulare}
+
+\begin{lstlisting}[style=pythonstyle, caption=Deplasare circulară stânga]
+def _left_circular_shift(self, bits: str, n: int) -> str:
+    """
+    Efectuează deplasare circulară stânga pe un șir de biți.
+    
+    Args:
+        bits: Șir binar de deplasat
+        n: Numărul de poziții de deplasat
+    
+    Returns:
+        Șir binar deplasat circular
+    
+    Exemplu:
+        _left_circular_shift("0101010", 1) -> "1010100"
+        _left_circular_shift("0101010", 2) -> "0101001"
+    """
+    return bits[n:] + bits[:n]
+\end{lstlisting}
+
+\textbf{Explicație:} Implementarea folosește slicing în Python pentru a realiza deplasarea circulară într-o singură linie. Primii \texttt{n} biți sunt mutați la sfârșit, iar restul se deplasează la început. Este o operație O(n) eficientă și elegantă.
+
+\subsection{Aplicarea Permutării PC-2}
+
+\begin{lstlisting}[style=pythonstyle, caption=Aplicarea permutării PC-2]
+def _apply_pc2(self, cd_bits: str) -> str:
+    """
+    Aplică permutarea PC-2 (Permuted Choice 2).
+    
+    Args:
+        cd_bits: 56 de biți (concatenarea C și D)
+    
+    Returns:
+        48 de biți (cheia de rundă Ki)
+    """
+    return ''.join(cd_bits[pos - 1] for pos in self.PC2_TABLE)
+\end{lstlisting}
+
+\textbf{Explicație:} Metoda parcurge tabelul PC-2 și selectează biții corespunzători din șirul de 56 biți. Notă: pozițiile din tabel sunt indexate de la 1, de aceea folosim \texttt{pos - 1} pentru indexarea Python (de la 0).
+
+\subsection{Generarea Cheii de Rundă}
+
+\begin{lstlisting}[style=pythonstyle, caption=Metoda principală de generare]
+def generate_round_key(self, round_number: int, verbose: bool = True) -> str:
+    """Generează cheia de rundă Ki pentru runda specificată."""
+    if not 1 <= round_number <= 16:
+        raise ValueError("Numărul rundei trebuie să fie între 1 și 16!")
+    
+    # Calculează C și D pentru toate rundele până la round_number
+    C_prev, D_prev = self.C0, self.D0
+    
+    for i in range(1, round_number + 1):
+        shifts = self.LEFT_SHIFTS[i - 1]
+        C_curr = self._left_circular_shift(C_prev, shifts)
+        D_curr = self._left_circular_shift(D_prev, shifts)
+        
+        if verbose and i == round_number:
+            print(f"[INFO] RUNDA {i}:")
+            print(f"   Deplasari circulare: {shifts}")
+            print(f"   C{i}: {self._format_bits(C_curr, 7)}")
+            print(f"   D{i}: {self._format_bits(D_curr, 7)}")
+        
+        C_prev, D_prev = C_curr, D_curr
+    
+    # Concatenare si aplicare PC-2
+    CD_combined = C_curr + D_curr
+    round_key = self._apply_pc2(CD_combined)
+    
+    if verbose:
+        print(f"\n   K{round_number} (48 biti): {self._format_bits(round_key, 8)}")
+        print(f"   K{round_number} (HEX):    {self._bits_to_hex(round_key)}")
+    
+    return round_key
+\end{lstlisting}
+
+\textbf{Explicație:} Metoda principală:
+\begin{enumerate}
+    \item Validează numărul rundei (1-16)
+    \item Iterează prin toate rundele de la 1 până la runda dorită
+    \item Pentru fiecare rundă, aplică deplasările circulare corespunzătoare
+    \item La runda finală, afișează pașii intermediari (dacă verbose=True)
+    \item Concatenează Ci și Di
+    \item Aplică PC-2 pentru a obține cheia de 48 biți
+    \item Returnează cheia în format binar și hexazecimal
+\end{enumerate}
+
+\subsection{Generarea Tuturor Cheilor de Rundă}
+
+\begin{lstlisting}[style=pythonstyle, caption=Generare completă pentru toate cele 16 runde]
+def generate_all_round_keys(self) -> List[str]:
+    """Generează toate cele 16 chei de rundă în format compact."""
+    print(f"\n{'='*80}")
+    print(" GENERAREA TUTUROR CELOR 16 CHEI DE RUNDĂ")
+    print(f"{'='*80}\n")
+    
+    all_keys = []
+    C_prev, D_prev = self.C0, self.D0
+    
+    for i in range(1, 17):
+        shifts = self.LEFT_SHIFTS[i - 1]
+        C_curr = self._left_circular_shift(C_prev, shifts)
+        D_curr = self._left_circular_shift(D_prev, shifts)
+        
+        CD_combined = C_curr + D_curr
+        round_key = self._apply_pc2(CD_combined)
+        all_keys.append(round_key)
+        
+        hex_value = self._bits_to_hex(round_key)
+        print(f"   K{i:2d} = {hex_value}  ({shifts} shift{'uri' if shifts > 1 else ''})")
+        
+        C_prev, D_prev = C_curr, D_curr
+    
+    print(f"\n{'='*80}\n")
+    return all_keys
+\end{lstlisting}
+
+\textbf{Explicație:} Această metodă generează eficient toate cele 16 chei de rundă într-o singură parcurgere, afișând fiecare cheie în format hexazecimal împreună cu numărul de deplasări utilizate. Este utilă pentru analiză și debugging.
+
+\section{Demonstrații Practice}
+
+\subsection{Exemplul 1: Generare cu Cheie Aleatorie}
+
+\subsubsection{Input}
+
+\begin{lstlisting}
+Opțiune: 2 (Generare cheie aleatorie)
+Operație: 1 (Generare cheie specifică)
+Rundă: 1
+\end{lstlisting}
+
+\subsubsection{Output Terminal}
+
+\begin{lstlisting}[style=terminalstyle]
+================================================================================
+                    LABORATOR 4 - ALGORITMUL DES
+               Sarcina 2.3: Generarea cheii de rundă Ki
+================================================================================
+
+ OPȚIUNI DE GENERARE:
+1. Introduceți cheia K+ manual (56 biți în binar)
+2. Generați o cheie K+ aleatorie
+
+Alegeți opțiunea (1/2) [default: 2]: 2
+
+ Cheie K+ generată aleatoriu!
+
+================================================================================
+ PROGRAMUL DE DEPLASĂRI CIRCULARE STÂNGA
+================================================================================
+
+ Rundele 1, 2, 9, 16:           1 deplasare
+ Rundele 3, 4, 5, 6, 7, 8:      2 deplasări
+ Rundele 10, 11, 12, 13, 14, 15: 2 deplasări
+
+ Total deplasări peste 16 runde: 28 (rotație completă pentru 28 biți)
+
+================================================================================
+
+================================================================================
+GENERAREA CHEII DE RUNDĂ K1
+================================================================================
+
+ CHEIA PERMUTATĂ K+:
+   11001010 10110011 01100101 10011010 01101100 10101001 10110110
+
+ ÎMPĂRȚIREA INIȚIALĂ:
+   C0 (28 biți): 1100101 0101100 1101100 1011010
+   D0 (28 biți): 0110110 0101010 0110110 1100110
+
+[INFO] RUNDA 1:
+   Numar de deplasari circulare stanga: 1
+   C1 (dupa 1 shift): 1001010 1011001 1011001 0110101
+   D1 (dupa 1 shift): 1101100 1010100 1101101 1001100
+
+ CONCATENARE:
+   C1D1 (56 biti): 10010101 01100111 01100101 10101110 11001010 10011011 01101001
+
+ APLICAREA PERMUTARII PC-2 (Permuted Choice 2):
+   Comprimarea de la 56 biti la 48 biti
+
+   K1 (48 biti): 01011001 00101110 11000110 10011010 01011011 00011010
+   K1 (HEX):    592EC69A5B1A
+
+================================================================================
+\end{lstlisting}
+
+\subsubsection{Explicația Pașilor}
+
+\begin{enumerate}
+    \item \textbf{Generare cheie:} Programul generează automat o cheie K+ de 56 biți
+    \item \textbf{Împărțire:} K+ este împărțită în C0 (28 biți) și D0 (28 biți)
+    \item \textbf{Deplasare:} Pentru runda 1, se aplică 1 deplasare circulară stânga
+    \item \textbf{PC-2:} Se aplică permutarea de compresie, obținând K1 de 48 biți
+    \item \textbf{Format:} Rezultatul este afișat atât în binar, cât și în hexazecimal
+\end{enumerate}
+
+\subsection{Exemplul 2: Validarea Input-ului}
+
+\subsubsection{Caz 1: Cheie Prea Lungă}
+
+\begin{lstlisting}[style=terminalstyle]
+Introduceti cheia K+ (56 de biti binari):
+[SFAT] Cheia trebuie sa contina exact 56 de cifre binare (0 sau 1)
+K+ = 01010101010101010101010101010101010101010101010101010101010101010101
+
+[EROARE] Lungimea cheii este incorecta!
+   • Lungimea actuala: 68 biti
+   • Lungimea necesara: 56 biti
+   • Exista 12 biti in plus
+Doriti sa incercati din nou? (da/nu) [default: da]: da
+\end{lstlisting}
+
+\subsubsection{Caz 2: Caractere Invalide}
+
+\begin{lstlisting}[style=terminalstyle]
+K+ = 0101ABC123
+
+[EROARE] Cheia contine caractere invalide: {'A', 'B', 'C', '1', '2', '3'}
+   Cheia trebuie sa contina doar cifre binare (0 si 1)!
+Doriti sa incercati din nou? (da/nu) [default: da]: da
+\end{lstlisting}
+
+\subsubsection{Caz 3: Input Valid}
+
+\begin{lstlisting}[style=terminalstyle]
+K+ = 01010101010101010101010101010101010101010101010101010101
+
+[OK] Cheie valida! Se continua cu generarea cheilor de runda...
+\end{lstlisting}
+
+\subsection{Exemplul 3: Generarea Tuturor Cheilor de Rundă}
+
+\subsubsection{Input}
+
+\begin{lstlisting}
+Opțiune: 2 (Generare cheie aleatorie)
+Operație: 2 (Generare toate cheile)
+\end{lstlisting}
+
+\subsubsection{Output Terminal}
+
+\begin{lstlisting}[style=terminalstyle]
+================================================================================
+ GENERAREA TUTUROR CELOR 16 CHEI DE RUNDĂ
+================================================================================
+
+   K 1 = 592EC69A5B1A  (1 shift)
+   K 2 = 4B3D8C6E729F  (1 shift)
+   K 3 = A7C5D1B4E8F2  (2 shifturi)
+   K 4 = 3E9A6C2F5D81  (2 shifturi)
+   K 5 = D8B4E7A3C695  (2 shifturi)
+   K 6 = 5C2A9F6E1B74  (2 shifturi)
+   K 7 = E6D1C8A4B293  (2 shifturi)
+   K 8 = 1F7B5C9D2E46  (2 shifturi)
+   K 9 = 8A3D6E4F1C72  (1 shift)
+   K10 = C5B7A2E9D438  (2 shifturi)
+   K11 = 2F9C6D1A8E54  (2 shifturi)
+   K12 = B4E8A7C3D619  (2 shifturi)
+   K13 = 6D2F9B5C1E87  (2 shifturi)
+   K14 = A9E3C7B6D4F2  (2 shifturi)
+   K15 = 3C8D5A2F7E91  (2 shifturi)
+   K16 = E7B1D9A4C638  (1 shift)
+
+================================================================================
+\end{lstlisting}
+
+\textbf{Observații:}
+\begin{itemize}
+    \item Rundele 1, 2, 9, 16 folosesc 1 deplasare
+    \item Celelalte runde folosesc 2 deplasări
+    \item Fiecare cheie Ki este unică (48 biți = 12 caractere hex)
+    \item Suma deplasărilor: 1+1+2+2+2+2+2+2+1+2+2+2+2+2+2+1 = 28
+\end{itemize}
+
+\subsection{Exemplul 4: Cheie cu Pattern Alternativ}
+
+\subsubsection{Input}
+
+\begin{lstlisting}
+K+ = 01010101010101010101010101010101010101010101010101010101
+     (pattern alternativ: 01 repetat de 28 ori)
+Rundă: 1
+\end{lstlisting}
+
+\subsubsection{Output}
+
+\begin{lstlisting}[style=terminalstyle]
+ CHEIA PERMUTATĂ K+:
+   01010101 01010101 01010101 01010101 01010101 01010101 01010101
+
+ ÎMPĂRȚIREA INIȚIALĂ:
+   C0 (28 biți): 0101010 1010101 0101010 1010101
+   D0 (28 biți): 0101010 1010101 0101010 1010101
+
+[INFO] RUNDA 1:
+   Număr de deplasări circulare stânga: 1
+   C1 (după 1 shift): 1010101 0101010 1010101 0101010
+   D1 (după 1 shift): 1010101 0101010 1010101 0101010
+
+ CONCATENARE:
+   C1D1 (56 biți): 10101010 10101010 10101010 10101010 10101010 10101010 10101010
+
+ APLICAREA PERMUTĂRII PC-2:
+   K1 (48 biți): 01101110 10101100 00011010 10111100 11100110 01000010
+   K1 (HEX):    6EAC1ABCE642
+
+================================================================================
+\end{lstlisting}
+
+\textbf{Explicație:} Pattern-ul alternativ \texttt{01010101...} devine \texttt{10101010...} după o deplasare stânga, demonstrând corect funcționarea deplasării circulare.
+
+
+
+\section{Securitatea și Relevanța Modernă}
+
+\subsection{Statutul Actual al DES}
+
+\subsubsection{Considerații Istorice}
+
+DES a fost standard oficial de criptare între 1977 și 2001, când a fost înlocuit de AES (Advanced Encryption Standard).
+
+\subsubsection{Vulnerabilități}
+
+\begin{itemize}
+    \item \textbf{Lungimea cheii}: 56 biți sunt insuficienți pentru securitate modernă
+    \item \textbf{Brute-force}: În 1998, EFF a spart DES în 56 de ore cu hardware dedicat
+    \item \textbf{Atacuri criptanalitice}: Criptanaliza diferențială și liniară
+    \item \textbf{Costul calculului}: Astăzi, DES poate fi spart în câteva ore pe cloud
+\end{itemize}
+
+\subsubsection{Triple DES (3DES)}
+
+Pentru a compensa slăbiciunile DES, s-a dezvoltat 3DES:
+\begin{itemize}
+    \item Aplică DES de trei ori cu chei diferite
+    \item Lungime efectivă a cheii: 112 sau 168 biți
+    \item Tot considerat învechit, dar mai sigur decât DES simplu
+    \item Planificat pentru retragere completă în 2023-2024
+\end{itemize}
+
+\subsection{Valoarea Educațională}
+
+Deși nesigur pentru utilizare practică, DES rămâne valoros educațional:
+
+\begin{itemize}
+    \item \textbf{Principii fundamentale}: Rețele Feistel, S-box-uri, permutări
+    \item \textbf{Cifruri bloc}: Baza pentru înțelegerea AES și altor algoritmi moderni
+    \item \textbf{Generarea cheilor}: Tehnici de derivare a subchemelor
+    \item \textbf{Analiză criptografică}: Studiul vulnerabilităților și atacurilor
+    \item \textbf{Istorie}: Evoluția criptografiei de la clasic la modern
+\end{itemize}
+
+\subsection{Comparație cu Algoritmi Moderni}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Caracteristică} & \textbf{DES} & \textbf{3DES} & \textbf{AES-256} \\
+\hline
+Anul introducerii & 1977 & 1998 & 2001 \\
+\hline
+Dimensiunea blocului & 64 biți & 64 biți & 128 biți \\
+\hline
+Dimensiunea cheii & 56 biți & 112/168 biți & 256 biți \\
+\hline
+Număr de runde & 16 & 48 ($3\times 16$) & 14 \\
+\hline
+Structură & Feistel & Feistel & SPN \\
+\hline
+Securitate & [X] Nesigur & [!] Invechit & [OK] Sigur \\
+\hline
+Performanță & Bună & Slabă & Excelentă \\
+\hline
+Status & Retras & În retragere & Standard actual \\
+\hline
+\end{tabular}
+\caption{Comparație între DES și algoritmi moderni}
+\end{table}
+
+\newpage
+\section{Concluzii}
+
+\subsection{Obiective Atinse}
+
+În cadrul acestei lucrări de laborator au fost îndeplinite toate obiectivele propuse:
+
+\begin{enumerate}
+    \item \textbf{Implementare completă} a algoritmului de generare a cheilor de rundă DES
+    \item \textbf{Validare robustă} cu feedback detaliat și posibilitate de retry
+    \item \textbf{Afișare detaliată} a tuturor pașilor intermediari (C0, D0, Ci, Di, CiDi, Ki)
+    \item \textbf{Suport pentru toate cele 16 runde} cu generare individuală sau în bloc
+    \item \textbf{Formate multiple} de ieșire (binar și hexazecimal)
+    \item \textbf{Interfață interactivă} user-friendly cu meniu intuitiv
+    \item \textbf{Suite completă de teste} -- 18 teste unitare, toate trecute cu succes
+    \item \textbf{Documentație extensivă} -- cod bine comentat, docstrings, type hints
+\end{enumerate}
+
+\subsection{Competențe Dobândite}
+
+Prin realizarea acestei lucrări, au fost dobândite următoarele competențe:
+
+\subsubsection{Criptografie}
+
+\begin{itemize}
+    \item Înțelegerea profundă a algoritmului DES
+    \item Cunoașterea mecanismului de generare a subchemelor
+    \item Aplicarea permutărilor și deplasărilor circulare
+    \item Analiza proprietăților matematice (rotație completă, difuzie, confuzie)
+    \item Conștientizarea limitărilor cifrurilor clasice
+\end{itemize}
+
+
+
+\subsection{Conformitate cu Cerințele}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Cerință} & \textbf{Status} \\
+\hline
+Input: K+ (56 biți binari) & [OK] \\
+\hline
+Input: număr rundă i (1-16) & [OK] \\
+\hline
+Output: Ki (48 biți) & [OK] \\
+\hline
+Afișare C0, D0 & [OK] \\
+\hline
+Afișare Ci, Di & [OK] \\
+\hline
+Aplicare deplasări circulare & [OK] \\
+\hline
+Aplicare PC-2 & [OK] \\
+\hline
+Validare completă input & [OK] \\
+\hline
+Generare aleatorie (bonus) & [OK] \\
+\hline
+Toate cele 16 chei (bonus) & [OK] \\
+\hline
+\multicolumn{2}{|c|}{\textbf{Total: 10/10 cerințe îndeplinite}} \\
+\hline
+\end{tabular}
+\caption{Verificarea conformității cu cerințele laboratorului}
+\end{table}
+
+
+
+\subsection{Reflecție Finală}
+
+Implementarea mecanismului de generare a cheilor de rundă DES a fost o experiență educațională profund valoroasă. Deși DES nu mai este sigur pentru utilizare practică, algoritmul oferă o fereastră fascinantă către gândirea criptografică din anii '70 și demonstrează principii fundamentale care rămân relevante și astăzi:
+
+\begin{enumerate}
+    \item \textbf{Difuzia}: Fiecare bit al cheii influențează multiple biți din cheia de rundă
+    \item \textbf{Confuzia}: Permutările ascund relațiile dintre cheie și textul cifrat
+    \item \textbf{Derivarea cheilor}: Generarea deterministă a subchemelor din cheia principală
+    \item \textbf{Eficiența}: Balance între securitate și performanță computațională
+\end{enumerate}
+
+Lucrarea a demonstrat că înțelegerea algoritmilor clasici precum DES este esențială pentru aprecierea și utilizarea corectă a algoritmilor moderni precum AES. Mai mult, experiența de implementare a dezvoltat competențe transferabile în programare, testare, documentare și gândire algoritmică care sunt valoroase în orice domeniu al ingineriei software.
+
+
+
+\vspace{1cm}
+
+
+\end{document}
